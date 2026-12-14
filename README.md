@@ -15,10 +15,8 @@ The version number is the one of the _GenomicBreaks_ package in the
  * `--trace_report_suffix`: suffix of the files in `pipeline_info/` (default:
    launch time, `yyyy-MM-dd_HH-mm-ss`).
  * `--genomicbreaks_container`: container image of the statistics process,
-   replacing the one set in `modules/local/genomicbreaks/main.nf`, for
-   instance to test a new image before its release (see below).  It takes
-   what the `container` directive of Nextflow takes: path to a Singularity
-   image file, URL, or image name in a registry.
+   replacing the one set in `modules/local/genomicbreaks/main.nf` (path to a
+   ingularity image file, URL, or image name in a registry).
 
 ## Execution reports
 
