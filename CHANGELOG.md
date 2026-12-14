@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - `--genomicbreaks_container` parameter, to replace the container image, for instance to test a new one before its release.
+- Load the nf-schema plugin, so that Nextflow recognises the `validation` options that institutional profiles such as `-profile oist` set, instead of warning about them.  Nextflow 25.10 or later is required.
 
 ## [v0.24.0.2](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/0.24.0.2) "kāfēiguǎn" - [October 30th 2026]
 
