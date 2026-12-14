@@ -16,7 +16,7 @@ The version number is the one of the _GenomicBreaks_ package in the
    launch time, `yyyy-MM-dd_HH-mm-ss`).
  * `--genomicbreaks_container`: container image of the statistics process,
    replacing the one set in `modules/local/genomicbreaks/main.nf` (path to a
-   ingularity image file, URL, or image name in a registry).
+   Singularity image file, URL, or image name in a registry).
 
 ## Execution reports
 
