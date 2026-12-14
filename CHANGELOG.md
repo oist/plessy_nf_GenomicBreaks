@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- `--genomicbreaks_container` parameter, to replace the container image, for instance to test a new one before its release.
+
 ## [v0.24.0.2](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/0.24.0.2) "kāfēiguǎn" - [October 30th 2026]
 
 - Execution reports as in nf-core pipelines.

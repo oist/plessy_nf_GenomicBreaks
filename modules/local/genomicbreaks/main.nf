@@ -3,9 +3,13 @@ process GENOMICBREAKS_STATS {
     label 'process_low'
 
     // conda "${moduleDir}/environment.yml"
-    container "${ workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
+    // params.genomicbreaks_container replaces the image, for instance to test a
+    // new one before its release.  It is read here, when the tasks are created,
+    // so that a value set in any configuration file is taken into account.
+    container "${ params.genomicbreaks_container ?: (
+        workflow.containerEngine in ['singularity', 'apptainer'] && !task.ext.singularity_pull_docker_container ?
         'https://github.com/oist/GenomicBreaks/releases/download/0.24.0/GenomicBreaks_0.24.0.sif':
-        'quay.io/biocontainers/YOUR-TOOL-HERE' }"
+        'quay.io/biocontainers/YOUR-TOOL-HERE' ) }"
 
     input:
     tuple val(meta), path(maf)
