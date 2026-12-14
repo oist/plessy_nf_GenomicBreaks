@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `--genomicbreaks_container` parameter, to replace the container image, for instance to test a new one before its release.
 - Load the nf-schema plugin, so that Nextflow recognises the `validation` options that institutional profiles such as `-profile oist` set, instead of warning about them.  Nextflow 25.10 or later is required.
 - A failed task is no longer ignored after two retries: the run stops, once the running tasks have finished, and reports the error of the failed task.  As in nf-core pipelines, a task killed with an exit status that signals a lack of resources (130–145, 104, 175–177) is retried once, with twice the memory and time.
+- The skeleton is `assets/skeleton.Rmd` of the revision that runs, instead of `skeleton.Rmd` of the main branch on GitHub, so that a change of the skeleton no longer reaches other releases.  `skeleton.Rmd` stays unchanged at the root for the releases up to 0.24.0.2, which download it from the main branch.
 
 ## [v0.24.0.2](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/0.24.0.2) "kāfēiguǎn" - [October 30th 2026]
 

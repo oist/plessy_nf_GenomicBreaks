@@ -2,7 +2,7 @@
 
 The version number is the one of the _GenomicBreaks_ package in the
 `genomicbreaks` modules's Singularity image, plus 1 per changes in the
-`skeleton.Rmd` file.
+`assets/skeleton.Rmd` file.
 
 ## Mandatory parameters
 
@@ -11,7 +11,10 @@ The version number is the one of the _GenomicBreaks_ package in the
 
 ## Optional parameters
 
- * `--skel`: path or URL to a "skeletton" Rmarkdown file.
+ * `--skel`: path or URL to a "skeletton" Rmarkdown file (default:
+   `assets/skeleton.Rmd` of the revision that runs).  Releases up to 0.24.0.2
+   download `skeleton.Rmd` from the main branch instead; that file is kept
+   unchanged at the root of the repository for them.
  * `--trace_report_suffix`: suffix of the files in `pipeline_info/` (default:
    launch time, `yyyy-MM-dd_HH-mm-ss`).
  * `--genomicbreaks_container`: container image of the statistics process,
