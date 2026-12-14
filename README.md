@@ -14,6 +14,9 @@ The version number is the one of the _GenomicBreaks_ package in the
  * `--skel`: path or URL to a "skeletton" Rmarkdown file.
  * `--trace_report_suffix`: suffix of the files in `pipeline_info/` (default:
    launch time, `yyyy-MM-dd_HH-mm-ss`).
+ * `--genomicbreaks_container`: container image of the statistics process,
+   replacing the one set in `modules/local/genomicbreaks/main.nf` (path to a
+   ingularity image file, URL, or image name in a registry).
 
 ## Execution reports
 
@@ -59,6 +62,18 @@ The stub tests need no container.
 ## Test locally
 
     nextflow run . -profile oist,test # don't forget -w if the compute nodes can not write to the current directory.
+
+## Test a new image
+
+Give the image with `--genomicbreaks_container`, for instance:
+
+    nextflow run . -profile oist,test --genomicbreaks_container /path/to/GenomicBreaks_x.y.z.sif
+
+Prefer an absolute path: Nextflow resolves a relative one against the launch
+directory, and takes it for the name of an image on Docker Hub when no such
+file exists there.  A local image file is used in place, not copied to the
+cache, so it must be readable from the compute nodes.  The value is recorded
+in `<outdir>/pipeline_info/params_*.json`.
 
 ## Tip
 
