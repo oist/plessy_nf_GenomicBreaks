@@ -9,13 +9,13 @@
                 "pipeline_info"
             ],
             [
-                "test.yaml:md5,382da6614b375227ccad239a1f2b8eea"
+                "test.yaml:md5,4e3520e8629b1f8777c51178a5a5050e"
             ]
         ],
-        "timestamp": "2026-10-30T16:25:27.344197358",
+        "timestamp": "2026-12-14T08:19:09.465374169",
         "meta": {
             "nf-test": "0.9.5",
-            "nextflow": "26.04.7"
+            "nextflow": "26.10.8"
         }
     },
     "-profile test -stub": {

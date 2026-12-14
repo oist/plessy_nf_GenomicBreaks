@@ -5,9 +5,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- GenomicBreaks [1.0.0](https://github.com/oist/GenomicBreaks/releases/tag/1.0.0).
 - `--genomicbreaks_container` parameter, to replace the container image, for instance to test a new one before its release.
 - Load the nf-schema plugin, so that Nextflow recognises the `validation` options that institutional profiles such as `-profile oist` set, instead of warning about them.  Nextflow 25.10 or later is required.
 - A failed task is no longer ignored after two retries: the run stops, once the running tasks have finished, and reports the error of the failed task.  As in nf-core pipelines, a task killed with an exit status that signals a lack of resources (130–145, 104, 175–177) is retried once, with twice the memory and time.
+- The skeleton is `assets/skeleton.Rmd` of the revision that runs, instead of `skeleton.Rmd` of the main branch on GitHub, so that a change of the skeleton no longer reaches other releases.  `skeleton.Rmd` stays unchanged at the root for the releases up to 0.24.0.2, which download it from the main branch.
+- The skeleton follows GenomicBreaks 1.0.0, which removed `flagAll()`: structural variants are found with `iterateSVs()`.  `inverted_width_target` and `translocated_width_target` are now the widths of the inversions and of the moved ranges, instead of those of the ranges at their left, which `flagAll()` flagged.  `double_inv_width_target` and `twin_inv_width_target` are removed: the inversions of these patterns are counted as inversions.  The new `inversion_breakpoints_in_inversions_target` counts the breakpoint regions of inversions that lie within another inversion.  The skeleton needs GenomicBreaks 1.0.0 or later.
 
 ## [v0.24.0.2](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/0.24.0.2) "kāfēiguǎn" - [October 30th 2026]
 

@@ -1,4 +1,7 @@
 ---
+# This copy is kept unchanged for the releases of plessy_nf_GenomicBreaks up
+# to 0.24.0.2, which download it from the main branch.  Later releases use
+# assets/skeleton.Rmd.
 title: "Count features"
 author: "Charles Plessy"
 date: "12/02/2025"
