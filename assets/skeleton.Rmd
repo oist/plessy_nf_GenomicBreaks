@@ -119,6 +119,46 @@ sv <- iterateSVs(coa)
 table(sv$type)
 ```
 
+Export all structural variants to a tab-separated file, one row per
+variant (`<prefix>.svs.tsv.gz`), as the YAML file holds numbers only.
+Coordinates are 0-based and half-open, as in BED; a breakpoint region of
+width zero has its start equal to its end.  Columns:
+
+ - `type`, `name`: type (`Inv`, `Tra` or `Unx`) and pattern name of the
+   variant (see `?structuralVariantPatterns`).
+ - `scale`, `iteration`: scale and iteration of `iterateSVs()` at which it
+   was found (`iteration` 0 for `Unx`).
+ - `target_seq`, `target_start`, `target_end`, `strand`, `query_seq`,
+   `query_start`, `query_end`: its range on each genome (inverted or moved
+   blocks), and the relative orientation.
+ - `target_breaks`, `query_breaks`: its breakpoint regions on each genome,
+   as `<seq>:<start>-<end>` separated by `;`, sorted along the genome; empty
+   when it has none.
+
+```{r export_SVs}
+svRegionsText <- function(bl) {
+  if (!length(bl)) return(character(0))
+  u <- unlist(bl, use.names = FALSE)
+  s <- paste0(as.character(seqnames(u)), ":", start(u) - 1L, "-", end(u))
+  unstrsplit(relist(s, PartitioningByEnd(bl)), ";")
+}
+svTableText <- function(sv) {
+  data.frame(type = as.character(sv$type), name = as.character(sv$name), scale = as.numeric(sv$scale),
+             iteration = as.integer(sv$iteration),
+             target_seq = as.character(seqnames(sv)), target_start = start(sv) - 1L, target_end = end(sv),
+             strand = as.character(strand(sv)),
+             query_seq = as.character(seqnames(sv$query)), query_start = start(sv$query) - 1L,
+             query_end = end(sv$query),
+             target_breaks = svRegionsText(sv$tbreaks), query_breaks = svRegionsText(sv$qbreaks))
+}
+local({
+  op <- options(scipen = 99); on.exit(options(op))
+  con <- gzfile(paste0(params$prefix, ".svs.tsv.gz"), "w")
+  write.table(svTableText(sv), con, sep = "\t", quote = FALSE, row.names = FALSE)
+  close(con)
+})
+```
+
 Width plots
 -----------
 
@@ -179,6 +219,38 @@ summaryWidth <- function(gb, pasteToNames=NULL) {
   customSummary(w, pasteToNames)
 }
 
+# Pairs of inversions on the target genome, by the relation of their inverted
+# segments (between their first and last breakpoint regions): nested (one
+# contains the other), crossing (partial overlap), or adjacent (no overlap,
+# but a breakpoint region in common).
+inversionPairs <- function(sv) {
+  n <- c(nested = 0L, crossing = 0L, adjacent = 0L)
+  inv <- sv[sv$type == "Inv"]
+  if (length(inv) < 2) return(n)
+  tb <- inv$tbreaks
+  u  <- unlist(tb, use.names = FALSE)
+  pb <- PartitioningByEnd(tb)
+  seg <- GRanges(as.character(seqnames(u))[start(pb)],
+                 IRanges(end(u)[start(pb)] + 1L, start(u)[end(pb)] - 1L))
+  h <- findOverlaps(seg, seg)
+  h <- h[queryHits(h) < subjectHits(h)]
+  q <- seg[queryHits(h)]; r <- seg[subjectHits(h)]
+  within <- (start(q) >= start(r) & end(q) <= end(r)) | (start(r) >= start(q) & end(r) <= end(q))
+  n[["nested"]]   <- sum(within)
+  n[["crossing"]] <- sum(!within)
+  key <- paste(seqnames(u), start(u), end(u))
+  grp <- rep(seq_along(tb), lengths(tb))
+  shared <- split(grp, key)
+  shared <- lapply(shared[lengths(shared) > 1], function(g) unique(sort(g)))
+  shared <- shared[lengths(shared) > 1]
+  if (length(shared)) {
+    p <- unique(do.call(rbind, lapply(shared, function(g) t(combn(g, 2)))))
+    overlapping <- paste(queryHits(h), subjectHits(h))
+    n[["adjacent"]] <- sum(!paste(p[, 1], p[, 2]) %in% overlapping)
+  }
+  n
+}
+
 pasteif <- function(x, suffix) {
   if (! is.null(suffix))
     names(x) <- paste(names(x), suffix, sep = "_")
@@ -236,6 +308,8 @@ makeRreport <- function(gb, coa, wgol, sv, suffix = NULL) {
   c(customSummary(width(sv[sv$type == "Tra"]),           "translocated_width_target" , suffix)) |>
   c(list(inversion_breakpoints_in_inversions_target =
            sum(breakpointsInInversions(sv)[sv$type == "Inv"])) |> pasteif(suffix)) |>
+  c(inversionPairs(sv) |> as.list() |>
+      setNames(paste0("inversion_pairs_", c("nested", "crossing", "adjacent"), "_target")) |> pasteif(suffix)) |>
   c(customSummary(guessSeqLengths(gb),                   "guessed_target_length"     , suffix)) |>
   c(customSummary(guessSeqLengths(gb$query),             "guessed_query_length"      , suffix)) |>
   c(list(index_synteny_target      = synteny_index(gb)                    ) |> pasteif(suffix)) |>
@@ -330,6 +404,16 @@ report$K80_gap_distance        <- NAifNULL(if (is.null(countMatrix)) NULL else K
  - `inversion_breakpoints_in_inversions_target`: number of breakpoint regions of
    inversions that lie within another inversion, on the _target_ genome (see
    `?breakpointsInInversions`).
+ - `inversion_pairs_nested_target`, `inversion_pairs_crossing_target`,
+   `inversion_pairs_adjacent_target`: numbers of pairs of inversions whose
+   inverted segments (between their first and last breakpoint regions) on the
+   _target_ genome are nested (one contains the other), crossing (overlap
+   partially), or adjacent (do not overlap, but have a breakpoint region in
+   common).  These relations are read from the coordinates, whatever the
+   pattern that found the inversions: nested inversions are found one after
+   the other as simple inversions, crossing ones in `Dbl` or `Tpl` patterns,
+   and adjacent ones in `Twi` patterns; two inversions separated by an
+   aligned block are found as simple inversions, and are not adjacent.
  - `guessed_target_length`: guessed width of the sequence features on the _target_ genome.
  - `guessed_query_length`: guessed width of the sequence features on the _query_ genome.
  - `index_synteny_target`: synteny index.

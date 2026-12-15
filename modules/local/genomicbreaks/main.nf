@@ -17,6 +17,7 @@ process GENOMICBREAKS_STATS {
 
     output:
     tuple val(meta), path("*.yaml"), emit: yaml
+    tuple val(meta), path("*.svs.tsv.gz"), emit: svs
     path "*.html"                  , emit: html
     tuple val("${task.process}"), val('genomicbreaks'), eval("printf TBD"), topic: versions, emit: versions_genomicbreaks
     // Rscript -e 'cat(packageDescription("GenomicBreaks")\$Version)' > ${software}.version.txt
@@ -42,5 +43,6 @@ process GENOMICBREAKS_STATS {
     echo $args
     
     touch ${prefix}.html ${prefix}.yaml
+    echo "" | gzip > ${prefix}.svs.tsv.gz
     """
 }

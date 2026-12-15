@@ -47,6 +47,23 @@ launch directory.
 
     nextflow run oist/plessy_nf_GenomicBreaks -r main -profile oist,test
 
+## Outputs
+
+In `<outdir>/genomicbreaks/`, for each alignment `<id>` of the sample sheet:
+
+ * `<id>.yaml`: statistics, numbers only (some readers of the YAML files
+   convert whole columns to text when one value is text).
+ * `<id>.html`: the rendered report, with the definitions of the statistics
+   and of the columns of the next file.
+ * `<id>.svs.tsv.gz`: all structural variants found by `iterateSVs()`
+   (inversions `Inv`, transpositions `Tra`, alignments dropped as
+   unexplained `Unx`), one row per variant: type, pattern name, scale and
+   iteration, range on each genome, and breakpoint regions as
+   `<seq>:<start>-<end>` lists separated by `;`, in 0-based half-open
+   coordinates (as in BED).  When a genome has more than 250 sequences, only
+   the 250 longest (in aligned bases) are analysed, for the statistics and
+   for this file.
+
 ## nf-test
 
 As in the nf-core template, `tests/default.nf.test` runs the `test` profile

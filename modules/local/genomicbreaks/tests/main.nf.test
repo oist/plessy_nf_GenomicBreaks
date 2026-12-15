@@ -32,6 +32,7 @@ nextflow_process {
                     // The YAML holds the statistics; the HTML report embeds
                     // run-specific content, so only its name is checked.
                     process.out.yaml,
+                    process.out.svs,
                     process.out.html.collect { file(it).name },
                     process.out.versions_genomicbreaks
                 ).match() }
