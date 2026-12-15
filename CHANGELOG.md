@@ -3,11 +3,6 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
-
-- The manifest name is `oist/plessy_nf_GenomicBreaks`, in the `<prefix>/<name>` form that nf-core/tools expects: `nf-core pipelines lint` stopped with "not enough values to unpack (expected 2, got 1)" on `pairwiseGenomeAlignStats`.
-- New `.nf-core.yml` and `modules.json`, so that `nf-core pipelines lint` runs to the end: `.nf-core.yml` declares the repository type and turns off the four lint tests that need a `nextflow_schema.json`, which this pipeline does not have.
-
 ## [v1.0.0.1](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/1.0.0.1) "Daruma" - [December 15th 2026]
 
 - New `--genomicbreaks_container` parameter, to replace the container image, for instance to test a new one before its release.
@@ -15,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Load the nf-schema plugin so suppress starting errors.
 - A failed task is no longer ignored after two retries.
 - The skeleton is now in `assets/skeleton.Rmd`. The `./skeleton.Rmd` file stays for backwards compatibility.
+- Small fixes for `nf-core lint` to pass.
 
 ## [v0.24.0.2](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/0.24.0.2) "kāfēiguǎn" - [October 30th 2026]
 
