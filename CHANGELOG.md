@@ -3,6 +3,10 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+- The manifest name is `oist/plessy_nf_GenomicBreaks`, in the `<prefix>/<name>` form that nf-core/tools expects: `nf-core pipelines lint` stopped with "not enough values to unpack (expected 2, got 1)" on `pairwiseGenomeAlignStats`.
+
 ## [v1.0.0.1](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/1.0.0.1) "Daruma" - [December 15th 2026]
 
 - New `--genomicbreaks_container` parameter, to replace the container image, for instance to test a new one before its release.
