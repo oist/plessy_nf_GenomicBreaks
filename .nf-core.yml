@@ -1,0 +1,12 @@
+# Configuration of nf-core/tools.  Without it, `nf-core pipelines lint` asks
+# whether this repository is a pipeline or a modules repository, or stops with
+# "Repository type could not be established" when it cannot ask.
+repository_type: pipeline
+lint:
+  # These tests read nextflow_schema.json, and the first of them stops the whole
+  # lint run when the file is missing ("Pipeline schema filename could not be
+  # found").  This pipeline does not validate its parameters and has no schema.
+  nextflow_config: false
+  schema_lint: false
+  schema_params: false
+  schema_description: false

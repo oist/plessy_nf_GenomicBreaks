@@ -6,6 +6,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 - The manifest name is `oist/plessy_nf_GenomicBreaks`, in the `<prefix>/<name>` form that nf-core/tools expects: `nf-core pipelines lint` stopped with "not enough values to unpack (expected 2, got 1)" on `pairwiseGenomeAlignStats`.
+- New `.nf-core.yml` and `modules.json`, so that `nf-core pipelines lint` runs to the end: `.nf-core.yml` declares the repository type and turns off the four lint tests that need a `nextflow_schema.json`, which this pipeline does not have.
 
 ## [v1.0.0.1](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/1.0.0.1) "Daruma" - [December 15th 2026]
 
