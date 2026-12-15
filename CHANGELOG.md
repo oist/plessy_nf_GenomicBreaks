@@ -9,12 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `iterateSVs()` (`Inv`, `Tra`, `Unx`), one row per variant, with pattern
   name, scale, iteration, ranges and breakpoint regions (`<seq>:<start>-<end>`
   lists, 0-based half-open).  Text columns stay out of the YAML file.
-- New statistics `inversion_pairs_nested_target`,
-  `inversion_pairs_crossing_target` and `inversion_pairs_adjacent_target`:
-  pairs of inversions by the relation of their inverted segments, read from
-  the coordinates rather than from the pattern names (nested inversions have
-  no pattern name; two inversions are twins only when no alignment lies
-  between them).
 
 ## [v1.0.0.1](https://github.com/oist/plessy_nf_GenomicBreaks/releases/tag/1.0.0.1) "Daruma" - [December 15th 2026]
 
